@@ -14,9 +14,10 @@ This dataset contains prenatal ultrasound images collected for fetal head segmen
 - **Expert annotations:** Two medical-imaging analysts annotated the images using 3D Slicer, and a fetal imaging specialist verified the segmentations.
 - **Complementary data:** Labeled standard fetal-head planes have segmentation masks; unlabeled routine scans include other anatomical views for self-supervised learning.
 
-<img src="images/sample.png" alt="Fetal head ultrasound examples with segmentation masks and overlays" width="600">
-
-*Fetal ultrasound images, segmentation masks, and overlays from the study.*
+<p align="center">
+  <img src="images/sample.png" alt="Fetal head ultrasound examples with segmentation masks and overlays" width="600"><br>
+  <em>Fetal ultrasound images, segmentation masks, and overlays from the study.</em>
+</p>
 
 ## 📊 Dataset Statistics
 
