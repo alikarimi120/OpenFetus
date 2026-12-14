@@ -16,21 +16,13 @@ The dataset covers a wide range of gestational ages including early, mid, and la
 ## Dataset Structure
 
 ```
-FetalHead_Ultrasound_Dataset/
-├── Labeled/
-│   ├── Images/
-│   │   ├── 1.png
-│   │   ├── 2.png
-│   │   └── ...
-│   └── Masks/
-│       ├── 1.png
-│       ├── 2.png
-│       └── ...
-└── Unlabeled/
-    ├── 1.png
-    ├── 2.png
-    └── ...
+open_fetus/
+├── images/                 # 582 ultrasound images (PNG)
+├── labels/                 # 582 corresponding label images (PNG)
+└── masks/                  # 582 corresponding mask images (PNG)
 ```
+
+The three directories contain matching filenames. The local dataset contains the labeled subset; the 3,241 unlabeled scans described above are not present in this copy.
 
 ## Data Collection
 
@@ -40,28 +32,63 @@ All ultrasound scans were acquired using a Voluson E8 ultrasound system at a med
 
 The labeled dataset contains 582 two-dimensional fetal head ultrasound images collected from 59 pregnant women. Each image is associated with a binary segmentation mask that delineates the fetal head circumference. These annotations were created by an expert and serve as ground truth for training and evaluation. The images correspond to standard clinical planes that are commonly used in fetal biometric measurements such as Head Circumference (HC).
 
+The study reports that two medical-imaging analysts annotated DICOM exports using 3D Slicer, and a board-certified fetal imaging specialist verified the segmentations. Maternal ages ranged from 19 to 41 years; the reported mean gestational age was approximately 27 weeks.
+
 ## Unlabeled Data
 
 The unlabeled dataset contains 3,241 anonymized ultrasound scans collected from 104 subjects during routine prenatal screening examinations. Unlike the labeled subset, the unlabeled scans may include various anatomical views and are not restricted to fetal head images. This portion of the dataset is intended for self-supervised or unsupervised learning methods, allowing models to better capture the variability present in real-world clinical ultrasound imaging.
 
-## Contact
+## Study Evaluation
 
-For further information about the dataset, please contact:
+The paper describes an 80:20 subject-level train/test split and five-fold cross-validation grouped by subject. Its self-supervised dual-backbone ensemble reports a Dice score of 97.16% and mean absolute head-circumference error of 0.91 ± 1.32 mm. These are study results; the local files do not include the paper's split assignments.
 
-- Email: alikarimi120@gmail.com
-- Form: https://forms.gle/8FL7oxanCF5ZMv23A
+## 📥 How to Access
+
+To request access to the Fetal Head Ultrasound Dataset, please use the following form:
+
+**🔗 [Contact Form via Google Forms](https://forms.gle/8FL7oxanCF5ZMv23A)**
+
+## 📜 Usage Policy
+
+By accessing the dataset, you agree to:
+
+✅ Use the dataset **solely for academic and non-commercial research purposes**
+
+✅ Properly **cite the related publication** in any resulting research outputs
+
+✅ **Not redistribute** the dataset to third parties without explicit permission
+
+✅ Comply with all **ethical standards and regulations** regarding medical data usage
+
+✅ Protect patient privacy and **not attempt to re-identify individuals**
 
 ## Citation
 
 If you use this dataset in your research, please cite the following paper:
 
 ```bibtex
-@article{fetalhead_dataset,
-  title={title},
-  author={Authors},
-  journal={Journal/Conference},
-  year={2025}
+@article{sarcheshmeh2026robust,
+  title={A robust stacking ensemble of dual backbones and self-supervised pretraining for automatic fetal head circumference measurement},
+  author={Sarcheshmeh, Fatemeh Mirzadeh and Karimi, Ali and Rahmati, Nayereh},
+  journal={Discover Artificial Intelligence},
+  volume={6},
+  number={1},
+  pages={920},
+  year={2026},
+  publisher={Springer}
 }
 ```
 
+## Contact
+
+**Ali Karimi**
+
+School of Electrical and Computer Engineering, College of Engineering, University of Tehran, Tehran, Iran
+
+- 📧 **Email:** [aliiikarimi@ut.ac.ir](mailto:aliiikarimi@ut.ac.ir), [alikarimi120@gmail.com](mailto:alikarimi120@gmail.com)
+- 🐙 **GitHub:** [@alikarimi120](https://github.com/alikarimi120)
+- 💼 **LinkedIn:** [alikarimi120](https://www.linkedin.com/in/alikarimi120/)
+
 ## License
+
+Academic use is permitted. For commercial use, please contact us for permission.
