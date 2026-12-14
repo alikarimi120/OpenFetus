@@ -58,7 +58,9 @@ The paper describes an 80:20 subject-level train/test split and five-fold cross-
 
 ## 💻 Code & Resources
 
-### 📥 How to Access
+See [Dataset Structure](#dataset-structure) for the available files and their organization.
+
+## 📥 How to Access
 
 To request access to the Fetal Head Ultrasound Dataset, please use the following form:
 
@@ -66,7 +68,7 @@ To request access to the Fetal Head Ultrasound Dataset, please use the following
 
 ## 🏥 Ethical Considerations
 
-The study reports that ethical approval and written informed consent were obtained. Images were anonymized and assigned coded identifiers.
+The study was approved by the Research Ethics Committee of the Vice-Chancellor in Research Affairs, Shahid Beheshti University of Medical Sciences (approval code: **IR.SBMU.RETECH.REC.1404.170**). Participants provided written informed consent. Images were anonymized and assigned coded identifiers.
 
 ## 📜 Usage Policy
 
