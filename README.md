@@ -10,9 +10,11 @@ This dataset contains prenatal ultrasound images collected for fetal head segmen
 
 ## 🔬 Dataset Features
 
-The dataset covers a wide range of gestational ages and includes expert-annotated fetal head images and unlabeled scans from routine examinations.
+- **Gestational diversity:** Scans cover early, mid, and late pregnancy, with varying fetal positions and image quality.
+- **Expert annotations:** Two medical-imaging analysts annotated the images using 3D Slicer, and a fetal imaging specialist verified the segmentations.
+- **Complementary data:** Labeled standard fetal-head planes have segmentation masks; unlabeled routine scans include other anatomical views for self-supervised learning.
 
-![Fetal head ultrasound examples with segmentation masks and overlays](images/sample.png)
+<img src="images/sample.png" alt="Fetal head ultrasound examples with segmentation masks and overlays" width="600">
 
 *Fetal ultrasound images, segmentation masks, and overlays from the study.*
 
@@ -22,12 +24,11 @@ The dataset covers a wide range of gestational ages and includes expert-annotate
 - Total unlabeled images: 3,241 ultrasound scans
 - Total labeled subjects: 59 pregnant women
 - Total unlabeled subjects: 104 subjects
-- Imaging modality: Prenatal ultrasound
-- Ultrasound system: Voluson E8
+- Maternal age: 19–41 years; mean approximately 29 years
+- Mean gestational age: approximately 27 weeks
+- Local copy: 582 labeled images, 582 labels, and 582 masks; the unlabeled scans are not present
 
-The dataset covers a wide range of gestational ages including early, mid, and late pregnancy, which introduces diversity in fetal head shapes and ultrasound image quality. All ultrasound scans were performed by an experienced obstetrician-gynecologist specialized in maternal–fetal medicine. Prior to data collection, ethical approval was obtained and written informed consent was collected from all participants. All images were anonymized and assigned coded identifiers in strict adherence to privacy and ethical guidelines.
-
-### Dataset Structure
+## 🗂️ Dataset Structure
 
 ```
 open_fetus/
@@ -36,29 +37,13 @@ open_fetus/
 └── masks/                  # 582 corresponding mask images (PNG)
 ```
 
-The three directories contain matching filenames. The local dataset contains the labeled subset; the 3,241 unlabeled scans described above are not present in this copy.
-
-### Data Collection
-
-All ultrasound scans were acquired using a Voluson E8 ultrasound system at a medical center. The scans include a wide spectrum of gestational stages, covering early, mid, and late pregnancy. The inclusion of different gestational ages increases dataset variability in terms of fetal head size, shape, and ultrasound imaging conditions. All images were anonymized before inclusion in the dataset. No personally identifiable information is included.
-
-### Labeled Data
-
-The labeled dataset contains 582 two-dimensional fetal head ultrasound images collected from 59 pregnant women. Each image is associated with a binary segmentation mask that delineates the fetal head circumference. These annotations were created by an expert and serve as ground truth for training and evaluation. The images correspond to standard clinical planes that are commonly used in fetal biometric measurements such as Head Circumference (HC).
-
-The study reports that two medical-imaging analysts annotated DICOM exports using 3D Slicer, and a board-certified fetal imaging specialist verified the segmentations. Maternal ages ranged from 19 to 41 years; the reported mean gestational age was approximately 27 weeks.
-
-### Unlabeled Data
-
-The unlabeled dataset contains 3,241 anonymized ultrasound scans collected from 104 subjects during routine prenatal screening examinations. Unlike the labeled subset, the unlabeled scans may include various anatomical views and are not restricted to fetal head images. This portion of the dataset is intended for self-supervised or unsupervised learning methods, allowing models to better capture the variability present in real-world clinical ultrasound imaging.
-
-### Study Evaluation
-
-The paper describes an 80:20 subject-level train/test split and five-fold cross-validation grouped by subject. Its self-supervised dual-backbone ensemble reports a Dice score of 97.16% and mean absolute head-circumference error of 0.91 ± 1.32 mm. These are study results; the local files do not include the paper's split assignments.
-
 ## 💻 Code & Resources
 
-See [Dataset Structure](#dataset-structure) for the available files and their organization.
+Sample codes, experimental results, and pre-trained models are described as available in this repository:
+
+**🔗 [OpenFetus repository](https://github.com/alikarimi120/OpenFetus)**
+
+The paper describes an 80:20 subject-level train/test split and five-fold cross-validation grouped by subject. Its self-supervised dual-backbone ensemble reports a Dice score of 97.16% and mean absolute head-circumference error of 0.91 ± 1.32 mm. The local files do not include the paper's split assignments.
 
 ## 📥 How to Access
 
